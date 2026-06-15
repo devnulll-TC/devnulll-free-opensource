@@ -1,0 +1,11 @@
+build/bin
+node_modules
+frontend/dist
+
+# local runtime state / secrets (never commit)
+*.db
+*.token
+*.key
+session.bin
+*.env
+.env

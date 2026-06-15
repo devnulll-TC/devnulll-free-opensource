@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dev&gt;nulll — UI Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #7C3AED;
+    --primary-hover: #6D28D9;
+    --on-primary: #FFFFFF;
+    --bg-window: rgba(255, 255, 255, 0.75);
+    --surface: #FFFFFF;
+    --surface-2: #F6F4FC;
+    --text: #1A1A1E;
+    --text-muted: #6B6B76;
+    --border: #E9E3FA;
+    --radius: 10px;
+  }
+  [data-theme="dark"] {
+    --primary: #8B5CF6;
+    --primary-hover: #7C3AED;
+    --on-primary: #FFFFFF;
+    --bg-window: rgba(12, 12, 16, 0.80);
+    --surface: #16161B;
+    --surface-2: #1E1E26;
+    --text: #ECECF1;
+    --text-muted: #9A9AA5;
+    --border: #2A2A33;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    /* имитация рабочего стола за окном, чтобы был виден эффект стекла */
+    background:
+      radial-gradient(circle at 20% 30%, #a78bfa 0%, transparent 45%),
+      radial-gradient(circle at 80% 70%, #7c3aed 0%, transparent 50%),
+      radial-gradient(circle at 50% 100%, #c4b5fd 0%, transparent 40%),
+      #2a2540;
+  }
+
+  .window {
+    width: 100%;
+    max-width: 860px;
+    background: var(--bg-window);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    color: var(--text);
+  }
+
+  .titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .wordmark { font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace; font-weight: 700; letter-spacing: 0.5px; font-size: 16px; }
+  .wordmark span { color: var(--primary); }
+
+  .body { display: grid; grid-template-columns: 280px 1fr; gap: 0; }
+  .col { padding: 24px; }
+  .col.left { border-right: 1px solid var(--border); background: var(--surface-2); }
+
+  h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); margin-bottom: 14px; }
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  p.lead { color: var(--text-muted); font-size: 14px; margin-bottom: 22px; }
+  label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+
+  .node {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .node .head { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+  .node .desc { font-size: 12px; color: var(--text-muted); }
+  .node.accent { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
+
+  .field { margin-bottom: 18px; }
+  input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+  input[type="text"]:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent); }
+
+  .row { display: flex; gap: 10px; align-items: center; margin-top: 22px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    font: inherit; font-size: 14px; font-weight: 600;
+    cursor: pointer; border: 1px solid transparent;
+    transition: background .12s, border-color .12s;
+  }
+  .btn-primary { background: var(--primary); color: var(--on-primary); }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-ghost { background: transparent; color: var(--primary); border-color: var(--border); }
+  .btn-ghost:hover { background: var(--surface-2); border-color: var(--primary); }
+
+  .switch-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--border); }
+  .switch { position: relative; width: 42px; height: 24px; }
+  .switch input { display: none; }
+  .track { position: absolute; inset: 0; background: var(--border); border-radius: 999px; transition: background .15s; }
+  .thumb { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; background: #fff; border-radius: 50%; transition: transform .15s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+  .switch input:checked + .track { background: var(--primary); }
+  .switch input:checked + .track + .thumb { transform: translateX(18px); }
+
+  .icon { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .theme-toggle { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+  .theme-toggle:hover { border-color: var(--primary); color: var(--primary); }
+</style>
+</head>
+<body>
+  <div class="window">
+    <div class="titlebar">
+      <div class="wordmark">dev<span>&gt;nulll</span></div>
+      <button class="theme-toggle" onclick="toggleTheme()">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span id="theme-label">Тёмная тема</span>
+      </button>
+    </div>
+
+    <div class="body">
+      <div class="col left">
+        <h2>Блоки сценария</h2>
+        <div class="node accent">
+          <div class="head">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>
+            Старт /start
+          </div>
+          <div class="desc">Точка входа в бота</div>
+        </div>
+        <div class="node">
+          <div class="head">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Отправить сообщение
+          </div>
+          <div class="desc">Текст с кнопками</div>
+        </div>
+        <div class="node">
+          <div class="head">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Проверка подписки
+          </div>
+          <div class="desc">Спонсорские каналы</div>
+        </div>
+      </div>
+
+      <div class="col">
+        <h1>Настройки блока</h1>
+        <p class="lead">Сухой текст, фиолетовый акцент, ноль эмодзи. Иконки — Lucide.</p>
+
+        <div class="field">
+          <label>Текст сообщения</label>
+          <input type="text" value="Привет! Подпишись на каналы ниже." />
+        </div>
+
+        <div class="field">
+          <label>Имя бота</label>
+          <input type="text" placeholder="Введите имя..." />
+        </div>
+
+        <div class="switch-row">
+          <span style="font-size:14px;font-weight:500;">Обязательная подписка</span>
+          <label class="switch"><input type="checkbox" checked><span class="track"></span><span class="thumb"></span></label>
+        </div>
+        <div class="switch-row">
+          <span style="font-size:14px;font-weight:500;">Анти-spam /start</span>
+          <label class="switch"><input type="checkbox"><span class="track"></span><span class="thumb"></span></label>
+        </div>
+
+        <div class="row">
+          <button class="btn btn-primary">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Сохранить и запустить
+          </button>
+          <button class="btn btn-ghost">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Настройки
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const dark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', dark ? 'light' : 'dark');
+    document.getElementById('theme-label').textContent = dark ? 'Тёмная тема' : 'Светлая тема';
+  }
+</script>
+</body>
+</html>

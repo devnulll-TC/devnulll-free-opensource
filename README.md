@@ -2,6 +2,12 @@
   <img src="./og.png" alt="dev>nulll — open-source Telegram bot builder" width="100%">
 </p>
 
+> **Status: archived — frozen snapshot (15 June 2026).**
+> This repository still builds and runs, and it stays public under AGPL-3.0.
+> It is simply no longer updated: development continues in a private monorepo,
+> so issues and pull requests are not accepted here. Treat the code as a
+> released snapshot of the open-source edition, not as the current codebase.
+
 # dev>nulll — open-source Telegram bot builder
 
 A desktop app for building polished Telegram bots on a visual flow canvas — design
